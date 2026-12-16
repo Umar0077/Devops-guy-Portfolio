@@ -1,0 +1,173 @@
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 18% 80%, #ff670016, transparent 50%), var(--night);
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 17% 70%, #000, transparent 63%);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 53fr);
+  gap: 6%;
+  align-items: start;
+  padding-block: clamp(86px, 8vw, 144px) clamp(53px, 6vw, 112px);
+}
+.intro { padding-top: 4px; }
+.intro h2 {
+  font-size: clamp(52px, 5.25vw, 92px);
+  max-width: 9em;
+  letter-spacing: -.066em;
+  line-height: 1.05;
+  margin-block: 30px clamp(34px, 3.6vw, 60px);
+}
+.details { font-style: normal; width: fit-content; max-width: 100%; }
+.identity { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.identity strong { font: 600 clamp(19px, 1.5vw, 26px)/1.25 var(--display); letter-spacing: -.04em; }
+.intro h2 span, .actions a svg, .location svg { color: var(--orange); }
+.actions, .actions a, .location {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.actions a, .location { letter-spacing: -.02em; font-weight: 550; font-size: clamp(16px, 1.22vw, 20px); }
+.actions a { min-height: 42px; }
+.actions a:hover { color: var(--amber); }
+.actions svg, .location svg { flex: none; }
+.actions button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #dadce1;
+  border: 1px solid #ffffff33;
+  transition: color .25s, border-color .25s;
+}
+.actions button:hover { color: var(--orange); border-color: var(--orange); }
+.location { min-height: 42px; color: #c6c8ce; }
+.copyStatus { font-size: 14px; margin-top: 12px; min-height: 1.5em; color: var(--amber); }
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.45vw, 24px);
+}
+.field { position: relative; min-width: 0; }
+.field[data-full="true"], .controls, .feedback { grid-column: 1 / -1; }
+.field input, .field textarea {
+  display: block;
+  appearance: none;
+  width: 100%;
+  padding: 26px 18px 9px;
+  border-radius: 13px;
+  border: 1px solid #47494e;
+  background-color: #17181be6;
+  color: #fff;
+  caret-color: var(--amber);
+  font: 500 16px/1.6 var(--body);
+  color-scheme: dark;
+  transition: border-color .24s, box-shadow .24s, background-color .24s;
+  scroll-margin-top: 24px;
+}
+.field input { height: 66px; }
+.field textarea { min-height: 154px; resize: vertical; }
+.field label {
+  position: absolute;
+  top: 20px;
+  left: 19px;
+  color: #b9bcc4;
+  pointer-events: none;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 530;
+  transform-origin: left center;
+  transition: color .22s, transform .22s cubic-bezier(.2,.7,.3,1);
+}
+.field small { font-size: .82em; color: #a9abb2; }
+.field :is(input, textarea):is(:focus, :not(:placeholder-shown), :autofill) + label {
+  transform: translateY(-14px) scale(.78);
+  color: #c7cad1;
+}
+.field :is(input, textarea):hover { border-color: #73767d; }
+.field :is(input, textarea):focus {
+  outline: 2px solid transparent;
+  background-color: #1b1b1e;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #ff6b0015, 0 0 28px #ff6b000e;
+}
+.field :is(input, textarea):focus + label { color: var(--amber); }
+.field [aria-invalid=true]:not(:focus) { border-color: #ef886a; }
+.field .problem { display: block; margin-top: 7px; padding-inline: 6px; }
+.problem { color: #ffb19b; font-size: 14px; font-weight: 550; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.verification { min-height: 78px; }
+.verification iframe { display: block; }
+.verification:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.send {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  min-width: 189px;
+  padding-inline: 25px;
+  font-weight: 760;
+  letter-spacing: -.015em;
+  font-size: 15px;
+  color: #140c05;
+  background: var(--orange);
+  border-radius: 999px;
+  transition: translate .32s cubic-bezier(.16,1,.3,1), background .25s, box-shadow .25s;
+}
+.send svg { transition: transform .25s; }
+.send:disabled { cursor: wait; background: var(--amber); }
+.send:enabled:hover { background: #ff852e; box-shadow: 0 7px 32px #ff6b002e; }
+.send:enabled:hover svg { transform: translate(2px, -2px); }
+.feedback { min-height: 24px; }
+.feedback p { display: flex; align-items: center; gap: 9px; line-height: 1.6; animation: show .35s ease-out; }
+.feedback svg { flex: none; }
+.success { font-size: 15px; color: var(--paper); font-weight: 600; }
+.success svg { color: var(--amber); animation: check .42s ease-out; }
+.spin { animation: spin .85s linear infinite; }
+@keyframes show { from { opacity: 0; transform: translateY(6px); } }
+@keyframes check { from { transform: scale(.5); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (min-width: 936px) and (max-width: 1120px) {
+  .layout { grid-template-columns: 38fr 56fr; gap: 6%; }
+  .actions, .actions a, .location { gap: 9px; }
+  .actions a, .location { font-size: 14px; }
+  .field label { font-size: 15px; }
+  .send { min-width: 0; padding-inline: 17px; gap: 8px; font-size: 14px; }
+  .controls { gap: 10px; }
+}
+@media (max-width: 935px) {
+  .layout { display: block; padding-block: 70px 36px; }
+  .intro h2 { max-width: 13em; font-size: clamp(45px, 7vw, 64px); margin-block: 26px; }
+  .copyStatus:empty { display: none; }
+  .intro { margin-bottom: 38px; }
+}
+@media (max-width: 610px) {
+  .intro h2 { font-size: clamp(38px, 10.5vw, 54px); }
+  .identity { --second-tip-shift: -48px; }
+  .form { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .field input { height: 62px; }
+  .field label { top: 19px; }
+  .actions a, .location { font-size: clamp(13px, 3.84vw, 16px); }
+  .actions a { overflow-wrap: anywhere; }
+  .actions button { flex: none; }
+  .controls { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .send { width: 100%; }
+}
+@media (max-width: 350px) {
+  .actions a svg, .location svg { display: none; }
+  .verification { min-height: 144px; }
+}
+@media (prefers-reduced-motion: reduce) { .send { translate: none !important; } }

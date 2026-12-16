@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <defs>
+    <radialGradient id="edge">
+      <stop offset=".67" stop-color="white"/>
+      <stop offset=".83" stop-color="white" stop-opacity=".72"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor">
+      <stop offset=".34" stop-color="white"/>
+      <stop offset=".76" stop-color="white" stop-opacity=".55"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ff9e3d" stop-opacity=".94"/>
+      <stop offset=".24" stop-color="#ff6500" stop-opacity=".47"/>
+      <stop offset="1" stop-color="#ff5500" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade"><rect width="1000" height="1000" fill="url(#edge)"/></mask>
+    <mask id="plane"><rect y="380" width="1000" height="550" fill="url(#floor)"/></mask>
+    <pattern id="grid" x="15" y="637" width="90" height="36" patternUnits="userSpaceOnUse">
+      <path d="M-1-.4 91 36.4M-1 36.4 91-.4" stroke="#c4cdd9" stroke-opacity=".19" stroke-width=".9"/>
+    </pattern>
+    <g id="led">
+      <circle r="17" fill="url(#halo)"/>
+      <circle r="3.6" fill="#ff7300"/>
+      <circle r="1.8" fill="#ffd19a"/>
+    </g>
+    <g id="node">
+      <circle r="10" stroke="#ff842a" stroke-opacity=".55" stroke-width=".85"/>
+      <use href="#led"/>
+    </g>
+    <path id="ticks" d="M394 0h21M393.8 13.8l11 .4M393 27.5l10.9 .8M391.8 41.2l11 1.2M390.2 54.8l10.9 1.6"/>
+  </defs>
+  <g mask="url(#fade)">
+    <rect y="380" width="1000" height="550" fill="url(#grid)" mask="url(#plane)"/>
+    <g stroke="#b1bbc9" stroke-dasharray="3 7" opacity=".32">
+      <path d="M264 103V564M384 128V380M638 72V344M754 139V548M839 244V649M171 295V611"/>
+      <path d="M237 743V582M705 786V597M573 861V716"/>
+    </g>
+    <g stroke="#c4b4ab" stroke-opacity=".54" stroke-width="1.15">
+      <path d="M264 224V266L404 322M754 228V273L634 321M171 391L223 412V478L334 522"/>
+      <path d="M839 362V423L709 475M884 528L817 555V595L756 619"/>
+    </g>
+    <path d="M264 224V244M754 252V273L721 286M171 391L198 402M839 362V390M817 575V595L788 607"
+      stroke="#ff7718" stroke-width="1.6"/>
+    <use href="#node" x="264" y="224"/>
+    <use href="#led" x="754" y="228"/>
+    <use href="#led" x="171" y="391"/>
+    <use href="#node" x="839" y="362"/>
+    <use href="#led" x="884" y="528"/>
+    <g transform="translate(500 655)">
+      <g stroke="#a9b8ca">
+        <ellipse rx="385" ry="154" opacity=".54" stroke-dasharray="143 9 94 42 230 12 24 7 185 14 87 6 201 9"/>
+        <ellipse rx="343" ry="137.2" opacity=".5" stroke-dasharray="2 5"/>
+        <ellipse rx="310" ry="124" opacity=".4" stroke-dasharray="192 8 245 38 100 11 172 12"/>
+      </g>
+      <g transform="scale(1 .4)" stroke="#becad9" opacity=".65" stroke-width="1.8">
+        <use href="#ticks" transform="rotate(25)"/>
+        <use href="#ticks" transform="rotate(35)"/>
+        <use href="#ticks" transform="rotate(45)"/>
+        <use href="#ticks" transform="rotate(65)"/>
+        <use href="#ticks" transform="rotate(116)"/>
+        <use href="#ticks" transform="rotate(126)"/>
+        <use href="#ticks" transform="rotate(161)"/>
+        <use href="#ticks" transform="rotate(171)"/>
+        <use href="#ticks" transform="rotate(200)"/>
+        <use href="#ticks" transform="rotate(341)"/>
+      </g>
+      <path d="M376.6 32A385 154 0 0 1 343 69.9M-299.2 96.9A385 154 0 0 1 -343 69.9M-375.1-34.6A385 154 0 0 1 -351.7-62.6"
+        stroke="#ff7315" stroke-width="2"/>
+      <path d="M262.8 88.2A343 137.2 0 0 1 211.2 108.1M-121.1 114.1A310 124 0 0 1 -177.8 101.6M-307 17.3A310 124 0 0 1 -304.3-23.7"
+        stroke="#ffa059" stroke-width="1.5"/>
+      <use href="#led" x="343" y="69.9"/>
+      <use href="#node" x="204" y="130.6"/>
+      <use href="#led" x="-299.2" y="96.9"/>
+      <use href="#led" x="-177.8" y="101.6"/>
+    </g>
+    <path d="M306 283h.1M385 186h.1M529 122h.1M679 197h.1M796 336h.1M866 454h.1M806 507h.1M188 528h.1M133 461h.1M288 771h.1"
+      stroke="#ff9a45" stroke-linecap="round" stroke-width="2.8" opacity=".76"/>
+  </g>
+</svg>
